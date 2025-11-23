@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IT-Cube "Солнечный" - Центр цифрового образования</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #8b5cf6, #3b82f6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #7c3aed, #2563eb);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #a78bfa;
+            color: #d8b4fe;
+        }
+
+        .btn-outline:hover {
+            background: rgba(139, 92, 246, 0.2);
+            color: white;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #d8b4fe;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Landing Page */
+        .landing {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1f2937 0%, #581c87 50%, #7c3aed 100%);
+        }
+
+    .header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, #000000 0%, #581c87 50%, #7c3aed 100%);
+    backdrop-filter: blur(10px);
+    }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .logo-text p {
+            color: #d8b4fe;
+            font-size: 0.875rem;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(139, 92, 246, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+            color: #e9d5ff;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #e9d5ff;
+            max-width: 42rem;
+            margin: 0 auto 2rem;
+        }
+
+        .directions {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .directions h3 {
+            color: white;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+        }
+
+        .card h4 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #e9d5ff;
+        }
+
+        /* Role Selection */
+        .role-selection {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1f2937 0%, #581c87 50%, #7c3aed 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .role-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .role-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .role-header h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .role-header p {
+            color: #e9d5ff;
+            font-size: 1.125rem;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .role-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(167, 139, 250, 0.5);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            border-color: #a78bfa;
+            transform: scale(1.05);
+        }
+
+        .role-icon {
+            width: 96px;
+            height: 96px;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .role-card:hover .role-icon {
+            transform: scale(1.1);
+        }
+
+        .role-card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .role-card .description {
+            color: #e9d5ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(139, 92, 246, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            color: #e9d5ff;
+            font-size: 0.875rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1f2937 0%, #581c87 50%, #7c3aed 100%);
+        }
+
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(249, 115, 22, 0.2));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-label {
+            color: #fde68a;
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .stat-subtitle {
+            color: #fcd34d;
+            font-size: 0.875rem;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .input::placeholder {
+            color: #a78bfa;
+        }
+
+        .select {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1rem;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23a78bfa'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+        }
+
+        .select option {
+            background: #1f2937;
+            color: white;
+        }
+
+        .student-card {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .student-name {
+            color: white;
+            font-weight: 500;
+        }
+
+        .student-cubes {
+            color: #fbbf24;
+        }
+
+        .form-group {
+            margin-bottom: 0.75rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #e9d5ff;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 44px;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-text {
+            color: white;
+        }
+
+        .notification-details {
+            color: #a78bfa;
+            font-size: 0.875rem;
+        }
+
+        .achievement-card {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+        }
+
+        .achievement-content {
+            flex: 1;
+        }
+
+        .achievement-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-name {
+            color: white;
+            font-weight: 500;
+        }
+
+        .achievement-reward {
+            color: #fbbf24;
+        }
+
+        .achievement-desc {
+            color: #e9d5ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-date {
+            color: #a78bfa;
+            font-size: 0.875rem;
+        }
+
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .merch-card {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .merch-card:hover {
+            border-color: #a78bfa;
+        }
+
+        .merch-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .merch-name {
+            color: white;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .merch-price {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .merch-price-value {
+            color: #fbbf24;
+            font-size: 1.25rem;
+        }
+
+        .merch-price-label {
+            color: #d8b4fe;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(139, 92, 246, 0.9);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            color: #d8b4fe;
+        }
+
+        /* Student Selection */
+        .student-selection {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .student-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            margin: 0.25rem 0;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .student-option:hover {
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .student-option.active {
+            background: rgba(139, 92, 246, 0.3);
+            border: 1px solid rgba(167, 139, 250, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+    .header-content {
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo-text h1 {
+        font-size: 1.1rem;
+    }
+
+    .logo-text p {
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-primary[style*="padding: 1rem 2rem"] {
+        padding: 0.8rem 1.5rem !important;
+        font-size: 1rem !important;
+    }
+
+    .directions {
+        padding: 2rem 1rem;
+    }
+
+    .directions h3 {
+        font-size: 1.5rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .card-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.5rem;
+    }
+
+    .role-selection {
+        padding: 1rem;
+    }
+
+    .role-header h2 {
+        font-size: 2rem;
+    }
+
+    .role-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .role-card {
+        padding: 1.5rem;
+    }
+
+    .role-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+
+    .dashboard-content {
+        padding: 1rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .student-card {
+        padding: 0.75rem;
+    }
+
+    .student-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .merch-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .merch-card {
+        padding: 1rem;
+    }
+
+    .merch-icon {
+        font-size: 3rem;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+    }
+
+    .footer {
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content {
+        padding: 0.5rem;
+    }
+
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo-text h1 {
+        font-size: 1rem;
+    }
+
+    .hero h2 {
+        font-size: 1.75rem;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .merch-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card {
+        padding: 1rem;
+    }
+
+    .role-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .tags {
+        gap: 0.25rem;
+    }
+
+    .tag {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.5rem;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 360px) {
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+    
+    .card h4 {
+        font-size: 1rem;
+    }
+    
+    .card p {
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing" class="landing">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                      <img src="IT-cube_logo_white.png" alt="IT-Cube Солнечный" class="logo-icon" style="width: 48px; height: 48px; object-fit: contain;">
+                    <div class="logo-text">
+                        <h1>IT-Cube "Солнечный"</h1>
+                        <p>Центр цифрового образования</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="showRoleSelection()">Войти</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="badge">
+                <span>⭐</span>
+                <span>Современное IT-образование для детей</span>
+            </div>
+    <h2>Развивай свои таланты в IT-Cubeе</h2>
+    <p>Получай знания в самых востребованных IT-направлениях, зарабатывай кубики за успехи и обменивай их на призы!</p>
+    <button class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.125rem;" onclick="window.open('https://itcube-solnech.dm-centre.ru/', '_blank')">Начать обучение</button>
+            <h2>Направления обучения</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(to right, #8b5cf6, #3b82f6);">💻</div>
+                    <h4>Программирование</h4>
+                    <p>Изучение Python, JavaScript и основ веб-разработки</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(to right, #3b82f6, #06b6d4);">🤖</div>
+                    <h4>Робототехника</h4>
+                    <p>Создание и программирование роботов на базе Arduino</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(to right, #06b6d4, #14b8a6);">🎨</div>
+                    <h4>Дизайн</h4>
+                    <p>Графический дизайн, UX/UI и работа в Figma</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(to right, #7c3aed, #8b5cf6);">🗄️</div>
+                    <h4>Системное администрирование</h4>
+                    <p>Основы сетевых технологий и работа с серверами</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(to right, #6366f1, #7c3aed);">⚡</div>
+                    <h4>Кибербезопасность</h4>
+                    <p>Защита информации и этичный хакинг</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon" style="background: linear-gradient(to right, #6366f1, #7c3aed);">⚡</div>
+                    <h4>Интернет-вещей</h4>
+                    <p>Создание умных устройств</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="directions">
+            <div class="card" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+                <h3 style="text-align: center; margin-bottom: 2rem;">Система мотивации</h3>
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div style="text-align: center;">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #fbbf24, #f97316); border-radius: 0.75rem; margin: 0 auto 0.75rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎯</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Получай кубики</h4>
+                        <p style="color: #e9d5ff;">За выполнение заданий и активность на занятиях</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #22c55e, #10b981); border-radius: 0.75rem; margin: 0 auto 0.75rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏆</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Получай достижения</h4>
+                        <p style="color: #e9d5ff;">Открывай награды за прогресс в обучении</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #a78bfa, #ec4899); border-radius: 0.75rem; margin: 0 auto 0.75rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🎁</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Обменивай на призы</h4>
+                        <p style="color: #e9d5ff;">Покупай мерч и подарки в кибермаркете</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>IT-Куб "Солнечный" © 2025 IT. Все права защищены.</p>
+            <p style="font-size: 0.875rem; margin-top: 0.5rem;">Развиваем цифровое будущее вместе с IT-кубом</p>
+        </footer>
+    </div>
+
+    <!-- Role Selection -->
+    <div id="roleSelection" class="role-selection hidden">
+        <div class="role-container">
+            <button class="btn btn-ghost" style="margin-bottom: 2rem;" onclick="showLanding()">
+                ← Назад
+            </button>
+
+            <div class="role-header">
+                <h2>Выберите роль</h2>
+                <p>Войдите как учитель или ученик</p>
+            </div>
+
+            <div class="role-grid">
+                <div class="role-card" onclick="showTeacherDashboard()">
+                    <div class="role-icon">🎓</div>
+                    <h3>Учитель</h3>
+                    <p class="description">Управление группами, начисление баллов и отслеживание прогресса учеников</p>
+                    <div class="tags">
+                        <span class="tag">Группы</span>
+                        <span class="tag">Начисление кубиков</span>
+                        <span class="tag">Достижения</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Войти как учитель</button>
+                </div>
+
+                <div class="role-card" onclick="showStudentSelection()">
+                    <div class="role-icon" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">👤</div>
+                    <h3>Ученик</h3>
+                    <p class="description">Просмотр баланса кубиков, истории наград и покупка мерча в кибермаркете</p>
+                    <div class="tags">
+                        <span class="tag">Кубики</span>
+                        <span class="tag">Награды</span>
+                        <span class="tag">Кибермаркет</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; background: linear-gradient(to right, #3b82f6, #06b6d4);">Войти как ученик</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Selection -->
+    <div id="studentSelection" class="dashboard hidden">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="IT-cube_logo_white.png" alt="IT-Cube Солнечный" class="logo-icon" style="width: 48px; height: 48px; object-fit: contain;">
+                    <div class="logo-text">
+                        <h1>Выберите ученика</h1>
+                        <p>Системное администрирование - группа В.Г. Люлькина</p>
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="showRoleSelection()">
+                    ← Назад
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="student-selection">
+                <h3 class="section-title">🎓 Ученики группы</h3>
+                <div id="studentsList">
+                    <!-- Список учеников будет сгенерирован автоматически -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacherDashboard" class="dashboard hidden">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="IT-cube_logo_white.png" alt="IT-Cube Солнечный" class="logo-icon" style="width: 48px; height: 48px; object-fit: contain;">
+                    <div class="logo-text">
+                        <h1>Личный кабинет учителя</h1>
+                        <p>Владислав Германович Люлькин</p>
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="showLanding()">
+                    ← Выйти
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Notifications -->
+            <div class="card" style="margin-bottom: 2rem; padding: 1.5rem;">
+                <h3 class="section-title">🔔 Уведомления о покупках мерча</h3>
+                <div id="notificationsList">
+                    <!-- Уведомления будут добавляться сюда -->
+                </div>
+            </div>
+
+            <!-- Groups -->
+            <h2 class="section-title">Мои группы</h2>
+
+            <!-- System Administration Group -->
+            <div class="card" style="margin-bottom: 1.5rem; padding: 1.5rem;">
+                <h3 style="color: white; font-size: 1.25rem; margin-bottom: 1rem;">Системное администрирование - Группа В.Г. Люлькина</h3>
+                <div class="grid" id="studentsGrid">
+                    <!-- Студенты будут добавлены автоматически -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="dashboard hidden">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon" style="background: linear-gradient(135deg, #60a5fa, #06b6d4);">🏆</div>
+                    <div class="logo-text">
+                        <h1>Личный кабинет ученика</h1>
+                        <p id="currentStudentName">Мария Иванова</p>
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="showStudentSelection()">
+                    ← Сменить ученика
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">⭐</div>
+                        <div>
+                            <p class="stat-label">Текущий баланс</p>
+                            <p class="stat-value" id="studentCubes">0</p>
+                        </div>
+                    </div>
+                    <p class="stat-subtitle">кубиков доступно</p>
+                </div>
+
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.2)); border-color: rgba(34, 197, 94, 0.5);">
+                    <div class="stat-header">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #22c55e, #10b981);">🏆</div>
+                        <div>
+                            <p class="stat-label" style="color: #bbf7d0;">Всего заработано</p>
+                            <p class="stat-value" id="totalEarned">0</p>
+                        </div>
+                    </div>
+                    <p class="stat-subtitle" style="color: #86efac;">кубиков за всё время</p>
+                </div>
+
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2)); border-color: rgba(139, 92, 246, 0.5);">
+                    <div class="stat-header">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">🎖️</div>
+                        <div>
+                            <p class="stat-label" style="color: #e9d5ff;">Достижений</p>
+                            <p class="stat-value" id="achievementsCount">0</p>
+                        </div>
+                    </div>
+                    <p class="stat-subtitle" style="color: #d8b4fe;">награды получено</p>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="card" style="padding: 1.5rem; margin-bottom: 2rem;">
+                <h2 class="section-title">🏆 История наград</h2>
+                <div id="achievementsList">
+                    <!-- Достижения будут добавляться сюда -->
+                </div>
+            </div>
+
+            <!-- Merch Store -->
+            <div class="card" style="padding: 1.5rem;">
+                <h2 class="section-title">🛍️ Кибермаркет</h2>
+                
+                <div class="merch-grid" id="merchGrid">
+                    <!-- Товары будут добавляться сюда -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Система данных
+        let systemData = {
+            teacher: {
+                name: 'Владислав Германович Люлькин',
+                groups: ['Системное администрирование']
+            },
+            students: {
+                // Все ученики с начальными данными
+                'Билак Андрей': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Веселов Артём': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Гайнуллин Платон': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Долгоруков Владислав': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Жуков Вадим': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Краев Александр': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Кузнецов Артём': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Куренева Анастасия': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Кушнарев Максим': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Мурадов Захар': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Остроумов Кирилл': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Фанина Руслана': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Черепанова Елена': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Дедюхин Иван': { cubes: 0, achievements: [], totalEarned: 0 },
+                'Лямин Марк': { cubes: 0, achievements: [], totalEarned: 0 }
+            },
+            achievements: {
+                'Первые шаги': { reward: 500, description: 'Начало обучения в IT-Cube', date: '01.09.2025' },
+                'Мастер сетей': { reward: 1000, description: 'Успешное выполнение задания по сетям', date: '' },
+                'Системный администратор': { reward: 800, description: 'Настройка сервера и клиентских станций', date: '' },
+                'Кибербезопасность': { reward: 1200, description: 'Защита системы от угроз', date: '' },
+                'Лучший проект месяца': { reward: 1500, description: 'Лучший проект по итогам месяца', date: '' },
+                'Активный ученик': { reward: 300, description: 'Регулярное посещение занятий', date: '' },
+                'Технический эксперт': { reward: 2000, description: 'Решение сложных технических задач', date: '' }
+            },
+            merch: [
+                { name: 'Наклейки IT-Cube', price: 1500, icon: '🎯' },
+                { name: 'Блокнот IT-Cube', price: 2500, icon: '📓' },
+                { name: 'Ручка IT-Cube', price: 1000, icon: '🖊️' },
+                { name: 'Футболка IT-Cube', price: 5000, icon: '👕' },
+                { name: 'Худи IT-Cube', price: 8000, icon: '🧥' },
+                { name: 'Рюкзак IT-Cube', price: 10000, icon: '🎒' },
+                { name: 'PowerBank IT-Cube', price: 6000, icon: '🔋' },
+                { name: 'Набор стикеров', price: 800, icon: '📑' }
+            ],
+            notifications: []
+        };
+
+        let currentStudent = '';
+
+        // Сохранение данных в localStorage
+        function saveData() {
+            localStorage.setItem('itcubeSystem', JSON.stringify(systemData));
+        }
+
+        // Загрузка данных из localStorage
+        function loadData() {
+            const saved = localStorage.getItem('itcubeSystem');
+            if (saved) {
+                systemData = JSON.parse(saved);
+            }
+        }
+
+        // Навигация
+        function showLanding() {
+            document.getElementById('landing').classList.remove('hidden');
+            document.getElementById('roleSelection').classList.add('hidden');
+            document.getElementById('teacherDashboard').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('studentSelection').classList.add('hidden');
+        }
+
+        function showRoleSelection() {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('roleSelection').classList.remove('hidden');
+            document.getElementById('teacherDashboard').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('studentSelection').classList.add('hidden');
+        }
+
+        function showTeacherDashboard() {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('roleSelection').classList.add('hidden');
+            document.getElementById('teacherDashboard').classList.remove('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('studentSelection').classList.add('hidden');
+            updateTeacherDashboard();
+        }
+
+        function showStudentSelection() {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('roleSelection').classList.add('hidden');
+            document.getElementById('teacherDashboard').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('studentSelection').classList.remove('hidden');
+            updateStudentSelection();
+        }
+
+        function showStudentDashboard(studentName) {
+            currentStudent = studentName;
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('roleSelection').classList.add('hidden');
+            document.getElementById('teacherDashboard').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.remove('hidden');
+            document.getElementById('studentSelection').classList.add('hidden');
+            updateStudentDashboard();
+        }
+
+        // Уведомления
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function addNotification(studentName, itemName, price) {
+            const notification = {
+                id: Date.now(),
+                studentName,
+                itemName,
+                price,
+                date: new Date().toLocaleString('ru-RU')
+            };
+            systemData.notifications.push(notification);
+            saveData();
+            updateTeacherDashboard();
+        }
+
+        // Функции учителя
+        function addCubes(studentName, inputId) {
+            const input = document.getElementById(inputId);
+            const amount = parseInt(input.value);
+            
+            if (!amount || amount <= 0) {
+                showToast('Введите корректное количество кубиков');
+                return;
+            }
+            
+            systemData.students[studentName].cubes += amount;
+            systemData.students[studentName].totalEarned += amount;
+            
+            showToast(`Начислено ${amount} кубиков для ${studentName}`);
+            input.value = '';
+            saveData();
+            updateTeacherDashboard();
+        }
+
+        function assignAchievement(studentName, selectId) {
+            const select = document.getElementById(selectId);
+            const achievementName = select.value;
+            
+            if (!achievementName) {
+                showToast('Выберите достижение');
+                return;
+            }
+            
+            // Создаем уникальный ID для достижения с временной меткой
+            const achievementId = `${achievementName}_${Date.now()}`;
+            
+            // Добавляем достижение
+            systemData.students[studentName].achievements.push(achievementId);
+            
+            // Начисляем награду за достижение
+            const reward = systemData.achievements[achievementName].reward;
+            systemData.students[studentName].cubes += reward;
+            systemData.students[studentName].totalEarned += reward;
+            
+            // Устанавливаем дату получения
+            const currentDate = new Date().toLocaleDateString('ru-RU');
+            
+            showToast(`Достижение "${achievementName}" назначено для ${studentName}. Начислено ${reward} кубиков.`);
+            
+            select.value = '';
+            saveData();
+            updateTeacherDashboard();
+        }
+
+        // Функции ученика
+        function buyMerch(itemName, price) {
+            const student = systemData.students[currentStudent];
+            
+            if (student.cubes < price) {
+                showToast('Недостаточно кубиков для покупки!');
+                return;
+            }
+            
+            if (!confirm(`Вы уверены, что хотите купить "${itemName}" за ${price} кубиков?`)) {
+                return;
+            }
+            
+            student.cubes -= price;
+            addNotification(currentStudent, itemName, price);
+            showToast(`Вы приобрели "${itemName}"! Учителю отправлено уведомление.`);
+            updateStudentDashboard();
+            saveData();
+        }
+
+        // Обновление интерфейса
+        function updateStudentSelection() {
+            const studentsList = document.getElementById('studentsList');
+            studentsList.innerHTML = '';
+            
+            Object.keys(systemData.students).forEach(studentName => {
+                const student = systemData.students[studentName];
+                const studentElement = document.createElement('div');
+                studentElement.className = 'student-option';
+                studentElement.onclick = () => showStudentDashboard(studentName);
+                studentElement.innerHTML = `
+                    <div>
+                        <strong style="color: white;">${studentName}</strong>
+                        <div style="color: #a78bfa; font-size: 0.875rem;">${student.cubes} кубиков • ${student.achievements.length} достижений</div>
+                    </div>
+                    <div style="color: #fbbf24; font-weight: bold;">→</div>
+                `;
+                studentsList.appendChild(studentElement);
+            });
+        }
+
+        function updateTeacherDashboard() {
+            const studentsGrid = document.getElementById('studentsGrid');
+            studentsGrid.innerHTML = '';
+            
+            let studentIndex = 0;
+            Object.keys(systemData.students).forEach(studentName => {
+                const student = systemData.students[studentName];
+                studentIndex++;
+                
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student-card';
+                studentCard.innerHTML = `
+                    <div class="student-header">
+                        <h4 class="student-name">${studentName}</h4>
+                        <p class="student-cubes" id="cubes-${studentIndex}">${student.cubes} кубиков</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Начислить кубики</label>
+                        <div class="input-group">
+                            <input type="number" class="input" placeholder="Количество" id="cubesInput${studentIndex}" min="1">
+                            <button class="btn btn-primary btn-icon" onclick="addCubes('${studentName}', 'cubesInput${studentIndex}')">+</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Назначить достижение</label>
+                        <div class="input-group">
+                            <select class="select" id="achievementSelect${studentIndex}">
+                                <option value="">Выбрать</option>
+                                ${Object.keys(systemData.achievements).map(achievement => 
+                                    `<option value="${achievement}">${achievement}</option>`
+                                ).join('')}
+                            </select>
+                            <button class="btn btn-primary btn-icon" onclick="assignAchievement('${studentName}', 'achievementSelect${studentIndex}')">🏆</button>
+                        </div>
+                    </div>
+                `;
+                studentsGrid.appendChild(studentCard);
+            });
+            
+            // Обновляем уведомления
+            const notificationsList = document.getElementById('notificationsList');
+            notificationsList.innerHTML = '';
+            
+            if (systemData.notifications.length === 0) {
+                notificationsList.innerHTML = '<p style="color: #a78bfa; text-align: center;">Нет новых уведомлений</p>';
+            } else {
+                systemData.notifications.slice().reverse().forEach(notification => {
+                    const notificationElement = document.createElement('div');
+                    notificationElement.className = 'notification';
+                    notificationElement.innerHTML = `
+                        <div>
+                            <p class="notification-text"><span style="color: #d8b4fe;">${notification.studentName}</span> приобрел(а) "${notification.itemName}"</p>
+                            <p class="notification-details">Потрачено: ${notification.price} кубиков • ${notification.date}</p>
+                        </div>
+                        <button class="btn btn-ghost" style="padding: 0.5rem 1rem;" onclick="removeNotification(${notification.id})">Закрыть</button>
+                    `;
+                    notificationsList.appendChild(notificationElement);
+                });
+            }
+        }
+
+        function updateStudentDashboard() {
+            const student = systemData.students[currentStudent];
+            
+            // Обновляем заголовок
+            document.getElementById('currentStudentName').textContent = currentStudent;
+            
+            // Обновляем статистику
+            document.getElementById('studentCubes').textContent = student.cubes;
+            document.getElementById('totalEarned').textContent = student.totalEarned;
+            document.getElementById('achievementsCount').textContent = student.achievements.length;
+            
+            // Обновляем достижения
+            const achievementsList = document.getElementById('achievementsList');
+            achievementsList.innerHTML = '';
+            
+            if (student.achievements.length === 0) {
+                achievementsList.innerHTML = '<p style="color: #a78bfa; text-align: center;">Пока нет достижений</p>';
+            } else {
+                // Сортируем достижения по дате (новые первыми)
+                const sortedAchievements = [...student.achievements].reverse();
+                
+                sortedAchievements.forEach(achievementId => {
+                    // Извлекаем имя достижения из ID
+                    const achievementName = achievementId.split('_')[0];
+                    const achievement = systemData.achievements[achievementName];
+                    const achievementElement = document.createElement('div');
+                    achievementElement.className = 'achievement-card';
+                    achievementElement.innerHTML = `
+                        <div class="achievement-icon">${getAchievementIcon(achievementName)}</div>
+                        <div class="achievement-content">
+                            <div class="achievement-header">
+                                <h4 class="achievement-name">${achievementName}</h4>
+                                <span class="achievement-reward">+${achievement.reward} кубиков</span>
+                            </div>
+                            <p class="achievement-desc">${achievement.description}</p>
+                            <p class="achievement-date">Получено: ${achievement.date || new Date().toLocaleDateString('ru-RU')}</p>
+                        </div>
+                    `;
+                    achievementsList.appendChild(achievementElement);
+                });
+            }
+            
+            // Обновляем кибермаркет
+            const merchGrid = document.getElementById('merchGrid');
+            merchGrid.innerHTML = '';
+            
+            systemData.merch.forEach(item => {
+                const canAfford = student.cubes >= item.price;
+                const merchElement = document.createElement('div');
+                merchElement.className = 'merch-card';
+                merchElement.innerHTML = `
+                    <div class="merch-icon">${item.icon}</div>
+                    <h4 class="merch-name">${item.name}</h4>
+                    <p class="merch-price">
+                        <span class="merch-price-value">${item.price}</span>
+                        <span class="merch-price-label"> кубиков</span>
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%;" 
+                            onclick="buyMerch('${item.name}', ${item.price})"
+                            ${!canAfford ? 'disabled' : ''}>
+                        ${canAfford ? 'Купить' : 'Недостаточно кубиков'}
+                    </button>
+                `;
+                merchGrid.appendChild(merchElement);
+            });
+        }
+
+        function removeNotification(notificationId) {
+            systemData.notifications = systemData.notifications.filter(n => n.id !== notificationId);
+            saveData();
+            updateTeacherDashboard();
+        }
+
+        function getAchievementIcon(achievementName) {
+            const icons = {
+                'Первые шаги': '🎯',
+                'Мастер сетей': '🌐',
+                'Системный администратор': '💻',
+                'Кибербезопасность': '🛡️',
+                'Лучший проект месяца': '⭐',
+                'Активный ученик': '🚀',
+                'Технический эксперт': '🔧'
+            };
+            return icons[achievementName] || '🏆';
+        }
+
+        // Инициализация при загрузке
+        window.onload = function() {
+            loadData();
+            // Автоматически добавляем достижение "Первые шаги" всем новым ученикам
+            Object.keys(systemData.students).forEach(studentName => {
+                const student = systemData.students[studentName];
+                if (student.achievements.length === 0 && student.cubes === 0) {
+                    const achievementId = `Первые шаги_${Date.now()}`;
+                    student.achievements.push(achievementId);
+                    student.cubes += systemData.achievements['Первые шаги'].reward;
+                    student.totalEarned += systemData.achievements['Первые шаги'].reward;
+                }
+            });
+            saveData();
+        };
+    </script>
+</body>
+</html>
